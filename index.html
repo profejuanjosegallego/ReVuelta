@@ -376,6 +376,24 @@
   .mk-tab.on{color:var(--ink);border-color:var(--clay);}
   .modal-header .modal-title{font-family:var(--font-display);font-weight:700;}
 
+  /* ---------- ENCUENTRA TU EQUIPO ---------- */
+  .team-search{max-width:430px;}
+  .team-search .form-control{border-radius:999px;border:1.5px solid var(--line);padding:.6rem 1rem;}
+  .team-search .form-control:focus{border-color:var(--pine);box-shadow:0 0 0 .2rem rgba(31,94,74,.12);}
+  .team-card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;height:100%;transition:opacity .2s ease, transform .2s ease, box-shadow .2s ease;}
+  .team-card .head{padding:1rem 1.2rem;color:#fff;}
+  .team-card .head .eq{font-family:var(--font-mono);font-weight:700;font-size:.76rem;letter-spacing:.1em;opacity:.92;}
+  .team-card .head .mod{font-family:var(--font-display);font-weight:700;font-size:1.12rem;line-height:1.12;margin-top:.15rem;}
+  .team-card .bd{padding:1rem 1.2rem;}
+  .team-card .branch{font-family:var(--font-mono);font-size:.74rem;color:#5a665f;background:var(--paper-2);border:1px solid var(--line);border-radius:6px;padding:.18rem .5rem;display:inline-block;margin-bottom:.85rem;}
+  .team-card ul{list-style:none;margin:0;padding:0;}
+  .team-card li{padding:.42rem .3rem;border-bottom:1px dashed var(--line);font-size:.93rem;display:flex;align-items:center;gap:.6rem;border-radius:7px;}
+  .team-card li:last-child{border-bottom:none;}
+  .team-card li .av{width:26px;height:26px;border-radius:50%;background:var(--paper-2);display:grid;place-items:center;font-size:.85rem;color:var(--pine);flex:none;}
+  .team-card.dim{opacity:.22;}
+  .member-hit{background:rgba(242,160,61,.3);}
+  .team-empty{display:none;color:#8a948c;}
+
   @media (max-width:575px){
     .lote{right:10px;}
     .hero{padding-top:4rem;}
@@ -405,6 +423,7 @@
         <li class="nav-item"><a class="nav-link" href="#equipos">Equipos</a></li>
         <li class="nav-item"><a class="nav-link" href="#kit">Kit de marca</a></li>
         <li class="nav-item"><a class="nav-link" href="#gitflow">Git</a></li>
+        <li class="nav-item"><a class="nav-link" href="#mi-equipo">Mi equipo</a></li>
         <li class="nav-item ms-lg-2"><a class="btn btn-clay px-3" href="#modulos">Ver módulos</a></li>
       </ul>
     </div>
@@ -1012,6 +1031,117 @@
   </div>
 </section>
 
+<!-- ===================== ENCUENTRA TU EQUIPO ===================== -->
+<section class="section pt-0" id="mi-equipo">
+  <div class="container">
+    <span class="eyebrow">Conformación de equipos</span>
+    <h2 class="section-title mt-2 mb-2">Encuentra tu equipo</h2>
+    <p class="text-secondary mb-3" style="max-width:46rem">
+      Escribe tu nombre para resaltar tu célula, o busca directamente en las tarjetas. Cada equipo trabaja
+      el módulo que aparece en su encabezado.
+    </p>
+    <div class="team-search mb-2">
+      <input type="text" class="form-control" id="teamSearch" placeholder="Escribe tu nombre o apellido…" autocomplete="off">
+    </div>
+    <p class="team-empty small mb-4" id="teamEmpty"><i class="bi bi-search"></i> No encontramos ese nombre. Revisa la escritura.</p>
+
+    <div class="row g-4">
+      <!-- EQUIPO 1 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="team-card">
+          <div class="head" style="background:var(--pine)">
+            <div class="eq">EQUIPO 1 · <i class="bi bi-tags"></i> Catálogo</div>
+            <div class="mod">Catálogo e Inventario de Prendas</div>
+          </div>
+          <div class="bd">
+            <span class="branch">feature/catalogo/HU-XX</span>
+            <ul>
+              <li data-name="Ahumada Roldan Daniel"><span class="av"><i class="bi bi-person"></i></span> Ahumada Roldan Daniel</li>
+              <li data-name="Gil Pérez Jonatan Stiven"><span class="av"><i class="bi bi-person"></i></span> Gil Pérez Jonatan Stiven</li>
+              <li data-name="Mejía Corrales Andres Felipe"><span class="av"><i class="bi bi-person"></i></span> Mejía Corrales Andres Felipe</li>
+              <li data-name="Salazar Arango john Alexander"><span class="av"><i class="bi bi-person"></i></span> Salazar Arango john Alexander</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- EQUIPO 2 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="team-card">
+          <div class="head" style="background:var(--clay)">
+            <div class="eq">EQUIPO 2 · <i class="bi bi-arrow-repeat"></i> Marketplace</div>
+            <div class="mod">Marketplace y Transacciones</div>
+          </div>
+          <div class="bd">
+            <span class="branch">feature/marketplace/HU-XX</span>
+            <ul>
+              <li data-name="Gaviria Gómez Juan Felipe"><span class="av"><i class="bi bi-person"></i></span> Gaviria Gómez Juan Felipe</li>
+              <li data-name="toro palacio José David"><span class="av"><i class="bi bi-person"></i></span> toro palacio José David</li>
+              <li data-name="Valencia Tobón Jhon Deiby"><span class="av"><i class="bi bi-person"></i></span> Valencia Tobón Jhon Deiby</li>
+              <li data-name="Villa Carmona Andres Felipe"><span class="av"><i class="bi bi-person"></i></span> Villa Carmona Andres Felipe</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- EQUIPO 3 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="team-card">
+          <div class="head" style="background:var(--moss)">
+            <div class="eq">EQUIPO 3 · <i class="bi bi-truck"></i> Logística</div>
+            <div class="mod">Logística y Distribución</div>
+          </div>
+          <div class="bd">
+            <span class="branch">feature/logistica/HU-XX</span>
+            <ul>
+              <li data-name="Chávez Acosta Ever Andrés"><span class="av"><i class="bi bi-person"></i></span> Chávez Acosta Ever Andrés</li>
+              <li data-name="Mendez Hawasly Johan David"><span class="av"><i class="bi bi-person"></i></span> Mendez Hawasly Johan David</li>
+              <li data-name="Ortiz Arteaga Carolina"><span class="av"><i class="bi bi-person"></i></span> Ortiz Arteaga Carolina</li>
+              <li data-name="Trujillo Roldán David Alejandro"><span class="av"><i class="bi bi-person"></i></span> Trujillo Roldán David Alejandro</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- EQUIPO 4 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="team-card">
+          <div class="head" style="background:var(--marigold);color:var(--ink)">
+            <div class="eq">EQUIPO 4 · <i class="bi bi-stars"></i> Mercadeo</div>
+            <div class="mod">Mercadeo, Promociones y Fidelización</div>
+          </div>
+          <div class="bd">
+            <span class="branch">feature/mercadeo/HU-XX</span>
+            <ul>
+              <li data-name="Alzate Grajales Alejandro"><span class="av"><i class="bi bi-person"></i></span> Alzate Grajales Alejandro</li>
+              <li data-name="Aristizábal Londoño Alejandro"><span class="av"><i class="bi bi-person"></i></span> Aristizábal Londoño Alejandro</li>
+              <li data-name="Torres Rodríguez Juan Esteban"><span class="av"><i class="bi bi-person"></i></span> Torres Rodríguez Juan Esteban</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- EQUIPO 5 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="team-card">
+          <div class="head" style="background:var(--ink)">
+            <div class="eq">EQUIPO 5 · <i class="bi bi-people"></i> Comunidad</div>
+            <div class="mod">Comunidad, Reputación y Valoraciones</div>
+          </div>
+          <div class="bd">
+            <span class="branch">feature/comunidad/HU-XX</span>
+            <ul>
+              <li data-name="Castaño Ocampo Mauricio"><span class="av"><i class="bi bi-person"></i></span> Castaño Ocampo Mauricio</li>
+              <li data-name="Gudelo Niño Diego Alejandro"><span class="av"><i class="bi bi-person"></i></span> Gudelo Niño Diego Alejandro</li>
+              <li data-name="Zapata Barrera Juan David"><span class="av"><i class="bi bi-person"></i></span> Zapata Barrera Juan David</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ===================== FOOTER ===================== -->
 <footer>
   <div class="container">
@@ -1030,6 +1160,7 @@
           <a href="#equipos">Equipos</a>
           <a href="#kit">Kit de marca</a>
           <a href="#gitflow">Flujo Git</a>
+          <a href="#mi-equipo">Mi equipo</a>
         </div>
       </div>
     </div>
@@ -1269,5 +1400,30 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  (function(){
+    var search = document.getElementById('teamSearch');
+    var empty  = document.getElementById('teamEmpty');
+    if(!search) return;
+    var cards = document.querySelectorAll('#mi-equipo .team-card');
+    function norm(s){ return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
+    search.addEventListener('input', function(){
+      var q = norm(search.value.trim());
+      var anyMatch = false;
+      cards.forEach(function(card){
+        var match = false;
+        card.querySelectorAll('li').forEach(function(li){
+          var hit = q.length > 0 && norm(li.dataset.name || li.textContent).indexOf(q) !== -1;
+          li.classList.toggle('member-hit', hit);
+          if(hit) match = true;
+        });
+        if(q.length === 0){ card.classList.remove('dim'); }
+        else { card.classList.toggle('dim', !match); }
+        if(match) anyMatch = true;
+      });
+      empty.style.display = (q.length > 0 && !anyMatch) ? 'block' : 'none';
+    });
+  })();
+</script>
 </body>
 </html>
