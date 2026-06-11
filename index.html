@@ -1,0 +1,1273 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReVuelta · Plataforma de rotación de ropa de segunda</title>
+<meta name="description" content="Proyecto full-stack: React + Spring Boot. 6 módulos, 5 grupos célula. Una plataforma para rotar, vender e intercambiar ropa de segunda.">
+
+<!-- Bootstrap 5.3 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#15201B;
+    --pine:#1F5E4A;
+    --moss:#3E9C7A;
+    --marigold:#F2A03D;
+    --clay:#E8643C;
+    --paper:#F6F2E9;
+    --paper-2:#EFE9DC;
+    --card:#FFFFFF;
+    --line:#DED6C5;
+
+    --bs-body-bg:var(--paper);
+    --bs-body-color:var(--ink);
+    --bs-border-color:var(--line);
+    --font-display:"Fraunces", Georgia, serif;
+    --font-body:"Plus Jakarta Sans", system-ui, sans-serif;
+    --font-mono:"Space Mono", ui-monospace, monospace;
+  }
+
+  body{
+    font-family:var(--font-body);
+    color:var(--ink);
+    background:var(--paper);
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3,.display-face{font-family:var(--font-display);}
+  ::selection{background:var(--marigold);color:var(--ink);}
+
+  a{color:var(--pine);}
+  a:hover{color:var(--clay);}
+
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:.72rem;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--pine);
+  }
+
+  /* ---------- NAVBAR ---------- */
+  .navbar{
+    background:rgba(246,242,233,.88);
+    backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .brand-mark{
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:1.4rem;
+    color:var(--ink);
+    letter-spacing:-.01em;
+  }
+  .brand-mark .dot{color:var(--clay);}
+  .navbar .nav-link{
+    color:var(--ink);
+    font-weight:500;
+    font-size:.95rem;
+  }
+  .navbar .nav-link:hover{color:var(--pine);}
+  .btn-clay{
+    background:var(--clay); border:none; color:#fff; font-weight:600;
+    border-radius:999px;
+  }
+  .btn-clay:hover{background:#cf5530;color:#fff;}
+  .btn-pine{
+    background:var(--pine); border:none; color:#fff; font-weight:600;
+    border-radius:999px;
+  }
+  .btn-pine:hover{background:#184a3a;color:#fff;}
+  .btn-outline-ink{
+    border:1.5px solid var(--ink); color:var(--ink); font-weight:600;
+    border-radius:999px; background:transparent;
+  }
+  .btn-outline-ink:hover{background:var(--ink);color:var(--paper);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    padding:5.5rem 0 4.5rem;
+  }
+  .hero-ring{
+    position:absolute;
+    width:560px;height:560px;
+    border:2px dashed rgba(31,94,74,.35);
+    border-radius:50%;
+    top:50%; right:-120px; transform:translateY(-50%);
+    animation:spin 60s linear infinite;
+    pointer-events:none;
+  }
+  .hero-ring::after{
+    content:"";
+    position:absolute; inset:70px;
+    border:2px dashed rgba(242,160,61,.45);
+    border-radius:50%;
+  }
+  @keyframes spin{to{transform:translateY(-50%) rotate(360deg);}}
+
+  .hero h1{
+    font-weight:800;
+    font-size:clamp(2.6rem,6vw,4.7rem);
+    line-height:1.02;
+    letter-spacing:-.02em;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--pine);
+  }
+  .hero-lead{font-size:1.15rem;max-width:34rem;color:#3a463f;}
+
+  .chip{
+    display:inline-flex;align-items:center;gap:.4rem;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:.4rem .85rem;
+    font-size:.85rem;font-weight:600;
+    box-shadow:0 4px 14px rgba(21,32,27,.05);
+  }
+  .chip i{color:var(--clay);}
+
+  /* floating tags in hero */
+  .float-tag{
+    position:relative;
+    display:inline-block;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:.85rem 1.1rem .85rem 1.6rem;
+    font-weight:600;
+    box-shadow:0 10px 30px rgba(21,32,27,.10);
+  }
+  .float-tag::before{
+    content:""; position:absolute; left:.7rem; top:50%; transform:translateY(-50%);
+    width:9px;height:9px;border-radius:50%;
+    background:var(--paper); border:2px solid var(--moss);
+  }
+
+  /* ---------- STAT STRIP ---------- */
+  .strip{background:var(--ink);color:var(--paper);}
+  .strip .num{font-family:var(--font-display);font-weight:800;font-size:2.6rem;line-height:1;color:var(--marigold);}
+  .strip .lbl{font-size:.85rem;color:#cfd8d2;}
+
+  /* ---------- SECTION ---------- */
+  .section{padding:5rem 0;}
+  .section-title{font-weight:700;font-size:clamp(1.9rem,4vw,2.8rem);letter-spacing:-.01em;}
+
+  .pillar{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:1.6rem;height:100%;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .pillar:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(21,32,27,.10);}
+  .pillar .ico{
+    width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+    background:var(--paper-2);color:var(--pine);font-size:1.3rem;margin-bottom:1rem;
+  }
+
+  /* ---------- ARCHITECTURE ---------- */
+  .arch{
+    background:var(--paper-2);
+    border:1px solid var(--line);
+    border-radius:22px;
+    padding:2rem;
+  }
+  .arch-box{
+    background:var(--card);border:1.5px solid var(--ink);border-radius:14px;
+    padding:1.1rem 1.2rem;text-align:center;font-weight:600;
+  }
+  .arch-box .t{font-family:var(--font-mono);font-size:.72rem;color:var(--pine);letter-spacing:.1em;text-transform:uppercase;}
+  .arch-arrow{color:var(--clay);font-size:1.5rem;display:grid;place-items:center;}
+  .arch-wrap{
+    border:2px dashed var(--moss);border-radius:18px;padding:1.4rem;position:relative;
+  }
+  .arch-wrap .auth-label{
+    position:absolute;top:-.8rem;left:1.4rem;background:var(--paper-2);
+    padding:0 .6rem;font-family:var(--font-mono);font-size:.75rem;color:var(--pine);font-weight:700;
+  }
+
+  /* ---------- MODULE / HANG-TAG CARDS ---------- */
+  .tag-card{
+    position:relative;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:1.6rem 1.5rem 1.4rem;
+    height:100%;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .tag-card:hover{transform:translateY(-5px);box-shadow:0 20px 44px rgba(21,32,27,.13);}
+
+  /* the hanging price tag in the corner */
+  .lote{
+    position:absolute;top:-14px;right:18px;
+    background:var(--marigold);
+    color:var(--ink);
+    font-family:var(--font-mono);font-weight:700;font-size:.8rem;
+    padding:.55rem .8rem .45rem 1.5rem;
+    border-radius:6px;
+    transform:rotate(-5deg);
+    box-shadow:0 6px 14px rgba(21,32,27,.18);
+  }
+  .lote::before{ /* punched hole */
+    content:"";position:absolute;left:.5rem;top:50%;transform:translateY(-50%);
+    width:11px;height:11px;border-radius:50%;
+    background:var(--paper);box-shadow:inset 0 0 0 1.5px rgba(21,32,27,.35);
+  }
+  .lote.base{background:var(--clay);color:#fff;}
+  .lote.base::before{background:#fff;}
+
+  .tag-card h3{font-weight:700;font-size:1.3rem;margin:.2rem 0 .35rem;letter-spacing:-.01em;}
+  .tag-card .negocio{color:#41504a;font-size:.97rem;}
+
+  .stack-row{margin-top:1.1rem;border-top:1px dashed var(--line);padding-top:1rem;}
+  .stack-head{
+    display:flex;align-items:center;gap:.5rem;
+    font-family:var(--font-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;
+    font-weight:700;margin-bottom:.35rem;
+  }
+  .stack-head.front{color:var(--pine);}
+  .stack-head.back{color:var(--clay);}
+  .stack-head.db{color:#6b5a2e;}
+  .stack-row p{font-size:.9rem;color:#3a463f;margin:0;}
+
+  .ent{
+    display:inline-block;font-family:var(--font-mono);font-size:.74rem;
+    background:var(--paper-2);border:1px solid var(--line);border-radius:6px;
+    padding:.12rem .45rem;margin:.18rem .25rem 0 0;color:var(--ink);
+  }
+
+  /* group label */
+  .grp-pill{
+    display:inline-flex;align-items:center;gap:.4rem;
+    background:var(--ink);color:var(--paper);
+    border-radius:999px;padding:.25rem .7rem;
+    font-family:var(--font-mono);font-size:.72rem;font-weight:700;letter-spacing:.06em;
+  }
+
+  /* ---------- HOW GROUPS WORK ---------- */
+  .rule-card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:1.4rem;height:100%;
+  }
+  .rule-card .n{
+    font-family:var(--font-display);font-weight:800;font-size:1.6rem;color:var(--clay);
+    line-height:1;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink);color:var(--paper);padding:3rem 0 2rem;}
+  footer a{color:var(--marigold);text-decoration:none;}
+  footer .small{color:#aeb8b2;}
+
+  .badge-tech{
+    font-family:var(--font-mono);font-weight:700;font-size:.7rem;
+    border-radius:6px;padding:.3rem .55rem;border:1px solid var(--line);
+  }
+  .b-react{background:#e7f4f0;color:#176c54;border-color:#bfe2d7;}
+  .b-spring{background:#fdeee4;color:#b9501f;border-color:#f4cdb4;}
+  .b-db{background:#f3edda;color:#6b5a2e;border-color:#e2d6b4;}
+
+  /* ---------- KIT DE MARCA ---------- */
+  .specimen{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:1.4rem;height:100%;
+  }
+  .specimen .role{
+    font-family:var(--font-mono);font-size:.7rem;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--pine);font-weight:700;
+  }
+  .specimen .face-name{font-weight:700;font-size:1.15rem;margin:.3rem 0;}
+  .specimen .sample{line-height:1.05;margin:.5rem 0 .4rem;}
+  .specimen .weights{font-family:var(--font-mono);font-size:.74rem;color:#5a665f;}
+
+  .swatch{
+    border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    background:var(--card);height:100%;
+  }
+  .swatch .color{height:84px;display:block;}
+  .swatch .meta{padding:.65rem .8rem;}
+  .swatch .meta .nm{font-weight:700;font-size:.9rem;}
+  .swatch .meta .hex{font-family:var(--font-mono);font-size:.76rem;color:#5a665f;text-transform:uppercase;}
+  .swatch .meta .use{font-size:.76rem;color:#727c75;display:block;margin-top:.15rem;}
+
+  .info-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.4rem;height:100%;}
+  .info-card ul{margin:0;padding-left:1.1rem;}
+  .info-card li{margin-bottom:.4rem;font-size:.92rem;color:#3a463f;}
+  .info-card li code{
+    font-family:var(--font-mono);font-size:.82rem;background:var(--paper-2);
+    border:1px solid var(--line);border-radius:5px;padding:.05rem .35rem;color:var(--ink);
+  }
+
+  /* ---------- GITFLOW ---------- */
+  .gf-flow{max-width:720px;margin:0 auto;}
+  .gf-node{
+    background:var(--card);border:1.5px solid var(--line);border-radius:14px;
+    padding:1rem 1.2rem;text-align:center;
+  }
+  .gf-node .br{font-family:var(--font-mono);font-weight:700;font-size:1rem;}
+  .gf-node .desc{font-size:.86rem;color:#3a463f;margin-top:.2rem;}
+  .gf-node .ex{font-family:var(--font-mono);font-size:.76rem;color:#5a665f;margin-top:.4rem;}
+  .gf-main{border-color:var(--ink);} .gf-main .br{color:var(--ink);}
+  .gf-dev{border-color:var(--pine);} .gf-dev .br{color:var(--pine);}
+  .gf-team{border-color:var(--clay);} .gf-team .br{color:var(--clay);}
+  .gf-hu{border-color:var(--marigold);} .gf-hu .br{color:#b07a1e;}
+  .gf-conn{display:flex;flex-direction:column;align-items:center;gap:.25rem;padding:.4rem 0;}
+  .gf-conn .line{width:2px;height:14px;background:var(--moss);opacity:.6;}
+  .gf-conn .lbl{
+    font-family:var(--font-mono);font-size:.72rem;color:var(--pine);
+    background:var(--paper-2);border:1px solid var(--line);border-radius:999px;padding:.2rem .7rem;
+  }
+  .gf-rule{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.2rem;height:100%;}
+  .gf-rule .ic{font-size:1.4rem;color:var(--clay);}
+  .gf-rule h3{font-size:1rem;font-weight:700;margin:.5rem 0 .3rem;}
+  .gf-rule p{font-size:.85rem;color:#3a463f;margin:0;}
+  .gf-naming{background:var(--ink);color:var(--paper);border-radius:16px;padding:1.4rem 1.6rem;}
+  .gf-naming code{
+    font-family:var(--font-mono);font-size:.84rem;color:var(--marigold);
+    background:rgba(255,255,255,.06);border-radius:6px;padding:.1rem .4rem;
+  }
+  .gf-naming .row-name{display:flex;gap:.8rem;padding:.45rem 0;border-bottom:1px solid #2c3a33;flex-wrap:wrap;}
+  .gf-naming .row-name:last-child{border-bottom:none;}
+  .gf-naming .k{font-weight:700;font-size:.86rem;min-width:130px;}
+
+  /* ---------- BOTÓN VER INTERFAZ + MOCKUPS ---------- */
+  .btn-ghost{
+    background:transparent;border:1.5px solid var(--line);color:var(--ink);
+    border-radius:999px;font-weight:600;font-size:.84rem;
+  }
+  .btn-ghost:hover{border-color:var(--pine);color:var(--pine);background:var(--paper-2);}
+
+  .app-frame{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 14px 40px rgba(21,32,27,.12);}
+  .app-bar{display:flex;align-items:center;gap:.6rem;padding:.55rem .9rem;background:var(--paper-2);border-bottom:1px solid var(--line);}
+  .app-bar .dots{display:flex;gap:.35rem;}
+  .app-bar .dots span{width:10px;height:10px;border-radius:50%;background:#cdc4b2;display:block;}
+  .app-bar .addr{flex:1;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.18rem .7rem;font-family:var(--font-mono);font-size:.7rem;color:#8a948c;}
+  .app-screen{padding:1.1rem;background:var(--paper);}
+
+  .mk-title{font-family:var(--font-display);font-weight:700;}
+  .mk-input{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.5rem .7rem;font-size:.84rem;color:#97a09a;}
+  .mk-btn{background:var(--pine);color:#fff;border:none;border-radius:8px;padding:.5rem .9rem;font-weight:600;font-size:.84rem;}
+  .mk-btn.clay{background:var(--clay);}
+  .mk-chip{display:inline-flex;align-items:center;gap:.3rem;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.22rem .65rem;font-size:.74rem;font-weight:600;color:var(--ink);}
+  .mk-chip.on{background:var(--pine);color:#fff;border-color:var(--pine);}
+  .ph-img{background:repeating-linear-gradient(45deg,#e9e2d3,#e9e2d3 9px,#f1ecdf 9px,#f1ecdf 18px);border-radius:8px;display:grid;place-items:center;color:#b7ac8a;font-size:1.3rem;}
+  .mk-card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+  .mk-card .b{padding:.5rem .6rem;}
+  .skel{height:9px;border-radius:6px;background:var(--paper-2);}
+  .badge-preview{font-family:var(--font-mono);font-size:.66rem;font-weight:700;background:var(--paper-2);border:1px solid var(--line);color:var(--pine);border-radius:999px;padding:.2rem .6rem;letter-spacing:.04em;}
+  .mk-star{color:var(--marigold);}
+  .mk-step{display:flex;align-items:flex-start;gap:.6rem;}
+  .mk-step .dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);background:var(--card);flex:none;margin-top:1px;}
+  .mk-step.done .dot{background:var(--moss);border-color:var(--moss);}
+  .mk-step.current .dot{background:var(--clay);border-color:var(--clay);}
+  .mk-step .ln{width:2px;background:var(--line);height:16px;margin:2px 0 2px 7px;}
+  .mk-tab{font-size:.82rem;font-weight:600;padding:.3rem .2rem;color:#8a948c;border-bottom:2px solid transparent;}
+  .mk-tab.on{color:var(--ink);border-color:var(--clay);}
+  .modal-header .modal-title{font-family:var(--font-display);font-weight:700;}
+
+  @media (max-width:575px){
+    .lote{right:10px;}
+    .hero{padding-top:4rem;}
+    .gf-naming .k{min-width:100%;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .hero-ring{animation:none;}
+    .tag-card,.pillar{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand brand-mark" href="#top">Re<span class="dot">·</span>Vuelta</a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Abrir menú">
+      <i class="bi bi-list fs-3"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+        <li class="nav-item"><a class="nav-link" href="#reto">El reto</a></li>
+        <li class="nav-item"><a class="nav-link" href="#plataforma">La plataforma</a></li>
+        <li class="nav-item"><a class="nav-link" href="#arquitectura">Arquitectura</a></li>
+        <li class="nav-item"><a class="nav-link" href="#modulos">Módulos</a></li>
+        <li class="nav-item"><a class="nav-link" href="#equipos">Equipos</a></li>
+        <li class="nav-item"><a class="nav-link" href="#kit">Kit de marca</a></li>
+        <li class="nav-item"><a class="nav-link" href="#gitflow">Git</a></li>
+        <li class="nav-item ms-lg-2"><a class="btn btn-clay px-3" href="#modulos">Ver módulos</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero" id="top">
+  <div class="hero-ring" aria-hidden="true"></div>
+  <div class="container position-relative">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <span class="eyebrow">Proyecto full-stack · React + Spring Boot</span>
+        <h1 class="mt-3">Pon tu ropa <br><em>a girar.</em></h1>
+        <p class="hero-lead mt-3">
+          <strong>ReVuelta</strong> es una plataforma para <strong>rotar, vender e intercambiar ropa de segunda</strong>:
+          publicar prendas, moverlas entre personas y darles una segunda vida. Seis módulos, cinco
+          grupos célula, una sola misión: que nada se quede quieto en el armario.
+        </p>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <a href="#modulos" class="btn btn-pine px-4 py-2">Conocer los 6 módulos</a>
+          <a href="#equipos" class="btn btn-outline-ink px-4 py-2">Cómo trabajan los equipos</a>
+        </div>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <span class="chip"><i class="bi bi-recycle"></i> Economía circular</span>
+          <span class="chip"><i class="bi bi-diagram-3"></i> 6 módulos</span>
+          <span class="chip"><i class="bi bi-people"></i> 5 grupos célula</span>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="d-flex flex-column align-items-start gap-3 ps-lg-4">
+          <span class="float-tag" style="transform:rotate(-3deg)">Catálogo de prendas</span>
+          <span class="float-tag align-self-center" style="transform:rotate(2deg)">Compra · Venta · Trueque</span>
+          <span class="float-tag align-self-end" style="transform:rotate(-2deg)">Logística y distribución</span>
+          <span class="float-tag" style="transform:rotate(3deg)">Mercadeo y puntos</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== STAT STRIP ===================== -->
+<section class="strip">
+  <div class="container py-4">
+    <div class="row text-center g-4">
+      <div class="col-6 col-md-3"><div class="num">6</div><div class="lbl">módulos (1 base + 5)</div></div>
+      <div class="col-6 col-md-3"><div class="num">5</div><div class="lbl">grupos célula</div></div>
+      <div class="col-6 col-md-3"><div class="num">2</div><div class="lbl">stacks: React + Spring Boot</div></div>
+      <div class="col-6 col-md-3"><div class="num">1</div><div class="lbl">base de datos compartida</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EL RETO ===================== -->
+<section class="section" id="reto">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5">
+        <span class="eyebrow">El reto</span>
+        <h2 class="section-title mt-2">Un proyecto, cinco células,<br>una sola plataforma.</h2>
+      </div>
+      <div class="col-lg-7">
+        <p class="fs-5">
+          Cada <strong>grupo célula</strong> se hace dueño de un módulo de negocio y lo construye
+          <strong>de punta a punta</strong>: la interfaz en <strong>React</strong>, la lógica y la API en
+          <strong>Spring Boot</strong>, y la persistencia con <strong>operaciones reales sobre la base de datos</strong>.
+        </p>
+        <p class="text-secondary mb-0">
+          Todos los módulos se conectan al módulo común de <strong>Autenticación</strong> y consumen una
+          base de datos relacional compartida a través de una API REST. Así cada célula avanza en paralelo,
+          pero el resultado encaja como una sola plataforma.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LA PLATAFORMA ===================== -->
+<section class="section pt-0" id="plataforma">
+  <div class="container">
+    <span class="eyebrow">La plataforma</span>
+    <h2 class="section-title mt-2 mb-4">Qué resuelve ReVuelta</h2>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <div class="pillar">
+          <div class="ico"><i class="bi bi-tags"></i></div>
+          <h3 class="h5 fw-bold">Publicar fácil</h3>
+          <p class="text-secondary mb-0 small">Cualquiera sube una prenda con fotos, talla, estado y precio en minutos.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="pillar">
+          <div class="ico"><i class="bi bi-arrow-repeat"></i></div>
+          <h3 class="h5 fw-bold">Hacerla girar</h3>
+          <p class="text-secondary mb-0 small">Vender, comprar o intercambiar: la ropa pasa de un armario a otro.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="pillar">
+          <div class="ico"><i class="bi bi-truck"></i></div>
+          <h3 class="h5 fw-bold">Distribuir</h3>
+          <p class="text-secondary mb-0 small">Puntos de acopio, envíos y seguimiento para que la prenda llegue a su destino.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="pillar">
+          <div class="ico"><i class="bi bi-stars"></i></div>
+          <h3 class="h5 fw-bold">Fidelizar</h3>
+          <p class="text-secondary mb-0 small">Campañas, cupones y puntos que premian dar una segunda vida a la ropa.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ARQUITECTURA ===================== -->
+<section class="section pt-0" id="arquitectura">
+  <div class="container">
+    <span class="eyebrow">Arquitectura</span>
+    <h2 class="section-title mt-2 mb-4">Un contrato común para las cinco células</h2>
+    <div class="arch">
+      <div class="arch-wrap">
+        <span class="auth-label"><i class="bi bi-shield-lock-fill"></i> Autenticación (JWT) protege todo</span>
+        <div class="row align-items-center g-3 mt-1">
+          <div class="col-12 col-md">
+            <div class="arch-box">
+              <div class="t">Front · React</div>
+              SPA por módulo<br><span class="text-secondary small fw-normal">vistas, formularios, estado</span>
+            </div>
+          </div>
+          <div class="col-12 col-md-auto"><div class="arch-arrow"><i class="bi bi-arrow-left-right d-none d-md-block"></i><i class="bi bi-arrow-down-up d-md-none"></i></div></div>
+          <div class="col-12 col-md">
+            <div class="arch-box">
+              <div class="t">API REST</div>
+              Contrato JSON<br><span class="text-secondary small fw-normal">endpoints + JWT</span>
+            </div>
+          </div>
+          <div class="col-12 col-md-auto"><div class="arch-arrow"><i class="bi bi-arrow-left-right d-none d-md-block"></i><i class="bi bi-arrow-down-up d-md-none"></i></div></div>
+          <div class="col-12 col-md">
+            <div class="arch-box">
+              <div class="t">Back · Spring Boot</div>
+              Servicios + lógica<br><span class="text-secondary small fw-normal">controllers, services, repos</span>
+            </div>
+          </div>
+          <div class="col-12 col-md-auto"><div class="arch-arrow"><i class="bi bi-arrow-left-right d-none d-md-block"></i><i class="bi bi-arrow-down-up d-md-none"></i></div></div>
+          <div class="col-12 col-md">
+            <div class="arch-box">
+              <div class="t">Base de datos</div>
+              Relacional<br><span class="text-secondary small fw-normal">tablas por dominio</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="text-secondary small mb-0 mt-3">
+        <i class="bi bi-info-circle"></i> Cada célula implementa su porción del front, del back y de la BD,
+        respetando el mismo estilo de API REST y el mismo sistema de autenticación.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MÓDULO BASE ===================== -->
+<section class="section pt-0" id="modulos">
+  <div class="container">
+    <span class="eyebrow">Los 6 módulos</span>
+    <h2 class="section-title mt-2 mb-2">Empezamos por la base</h2>
+    <p class="text-secondary mb-4" style="max-width:46rem">
+      El módulo de <strong>Autenticación</strong> es transversal: lo usan los cinco grupos. Define quién entra,
+      con qué rol y qué puede hacer.
+    </p>
+
+    <div class="tag-card border-2" style="border-color:var(--clay)">
+      <span class="lote base">LOTE 00</span>
+      <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+        <span class="grp-pill"><i class="bi bi-shield-lock"></i> Módulo común</span>
+      </div>
+      <h3>Autenticación · Login y Registro</h3>
+      <p class="negocio">La puerta de entrada de la plataforma. Distingue compradores, vendedores y administradores, y protege cada operación del resto de módulos.</p>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div class="stack-row h-100">
+            <div class="stack-head front"><i class="bi bi-window"></i> Front · React</div>
+            <p>Formularios de registro e inicio de sesión con validación, recuperación de contraseña, manejo del token (JWT) y rutas protegidas según el rol.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="stack-row h-100">
+            <div class="stack-head back"><i class="bi bi-hdd-network"></i> Back · Spring Boot</div>
+            <p>Spring Security + JWT, cifrado de contraseñas (BCrypt), endpoints <span class="ent">/auth/register</span> <span class="ent">/auth/login</span> y gestión de roles.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="stack-row h-100">
+            <div class="stack-head db"><i class="bi bi-database"></i> Base de datos</div>
+            <p class="mb-2">Alta de usuario, login, asignación de roles, recuperación de cuenta.</p>
+            <span class="ent">usuarios</span><span class="ent">roles</span><span class="ent">usuario_rol</span>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-ghost w-100 mt-3" data-bs-toggle="modal" data-bs-target="#modalAuth"><i class="bi bi-eye"></i> Ver interfaz</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LOS 5 GRUPOS ===================== -->
+<section class="section pt-0" id="equipos">
+  <div class="container">
+    <span class="eyebrow">5 grupos célula · 5 módulos de negocio</span>
+    <h2 class="section-title mt-2 mb-4">Un módulo por célula, full-stack</h2>
+
+    <div class="row g-4">
+
+      <!-- GRUPO 1 -->
+      <div class="col-lg-6">
+        <div class="tag-card">
+          <span class="lote">LOTE 01</span>
+          <span class="grp-pill mb-2"><i class="bi bi-people-fill"></i> Grupo célula 1</span>
+          <h3>Catálogo e Inventario de Prendas</h3>
+          <p class="negocio">El corazón del producto: publicar prendas de segunda con talla, estado, categoría y fotos, y controlar su disponibilidad.</p>
+          <div class="stack-row">
+            <div class="stack-head front"><i class="bi bi-window"></i> Front · React</div>
+            <p>Galería con filtros (categoría, talla, estado, precio), ficha de prenda, formulario de publicación con carga de imágenes y paginación.</p>
+          </div>
+          <div class="stack-row">
+            <div class="stack-head back"><i class="bi bi-hdd-network"></i> Back · Spring Boot</div>
+            <p>CRUD de prendas y categorías, gestión de disponibilidad, búsqueda y filtrado, manejo de imágenes.</p>
+          </div>
+          <div class="stack-row">
+            <div class="stack-head db"><i class="bi bi-database"></i> Operaciones en BD</div>
+            <p class="mb-2">Crear, editar y eliminar prendas; consultar por filtros; actualizar disponibilidad.</p>
+            <span class="ent">prendas</span><span class="ent">categorias</span><span class="ent">imagenes_prenda</span><span class="ent">estados_prenda</span>
+          </div>
+          <button class="btn btn-ghost w-100 mt-3" data-bs-toggle="modal" data-bs-target="#modalCatalogo"><i class="bi bi-eye"></i> Ver interfaz</button>
+        </div>
+      </div>
+
+      <!-- GRUPO 2 -->
+      <div class="col-lg-6">
+        <div class="tag-card">
+          <span class="lote">LOTE 02</span>
+          <span class="grp-pill mb-2"><i class="bi bi-people-fill"></i> Grupo célula 2</span>
+          <h3>Marketplace y Transacciones</h3>
+          <p class="negocio">El motor que mueve la ropa entre personas: comprar, vender o intercambiar (trueque) con un historial claro.</p>
+          <div class="stack-row">
+            <div class="stack-head front"><i class="bi bi-window"></i> Front · React</div>
+            <p>Carrito, checkout, flujo de trueque (propuesta y aceptación) e historial de transacciones del usuario.</p>
+          </div>
+          <div class="stack-row">
+            <div class="stack-head back"><i class="bi bi-hdd-network"></i> Back · Spring Boot</div>
+            <p>Gestión de pedidos y sus estados, validación de disponibilidad contra el catálogo, lógica de trueque y pago simulado.</p>
+          </div>
+          <div class="stack-row">
+            <div class="stack-head db"><i class="bi bi-database"></i> Operaciones en BD</div>
+            <p class="mb-2">Crear pedido, cambiar de estado, registrar intercambio, consultar historial.</p>
+            <span class="ent">pedidos</span><span class="ent">detalle_pedido</span><span class="ent">transacciones</span><span class="ent">trueques</span>
+          </div>
+          <button class="btn btn-ghost w-100 mt-3" data-bs-toggle="modal" data-bs-target="#modalMarketplace"><i class="bi bi-eye"></i> Ver interfaz</button>
+        </div>
+      </div>
+
+      <!-- GRUPO 3 -->
+      <div class="col-lg-6">
+        <div class="tag-card">
+          <span class="lote">LOTE 03</span>
+          <span class="grp-pill mb-2"><i class="bi bi-people-fill"></i> Grupo célula 3</span>
+          <h3>Logística y Distribución</h3>
+          <p class="negocio">Cómo la prenda llega de un usuario a otro: puntos de acopio, envíos y seguimiento de cada entrega.</p>
+          <div class="stack-row">
+            <div class="stack-head front"><i class="bi bi-window"></i> Front · React</div>
+            <p>Selección de punto de recogida/entrega, mapa y línea de tiempo con el estado del envío.</p>
+          </div>
+          <div class="stack-row">
+            <div class="stack-head back"><i class="bi bi-hdd-network"></i> Back · Spring Boot</div>
+            <p>Gestión de envíos y puntos de acopio, asignación de transportista, actualización de estados y cálculo de costos.</p>
+          </div>
+          <div class="stack-row">
+            <div class="stack-head db"><i class="bi bi-database"></i> Operaciones en BD</div>
+            <p class="mb-2">Crear envío, actualizar estado, registrar seguimiento, consultar puntos disponibles.</p>
+            <span class="ent">envios</span><span class="ent">puntos_acopio</span><span class="ent">seguimiento_envio</span><span class="ent">transportistas</span>
+          </div>
+          <button class="btn btn-ghost w-100 mt-3" data-bs-toggle="modal" data-bs-target="#modalLogistica"><i class="bi bi-eye"></i> Ver interfaz</button>
+        </div>
+      </div>
+
+      <!-- GRUPO 4 -->
+      <div class="col-lg-6">
+        <div class="tag-card">
+          <span class="lote">LOTE 04</span>
+          <span class="grp-pill mb-2"><i class="bi bi-people-fill"></i> Grupo célula 4</span>
+          <h3>Mercadeo, Promociones y Fidelización</h3>
+          <p class="negocio">Hacer crecer la comunidad: campañas, cupones y puntos que premian dar una segunda vida a la ropa.</p>
+          <div class="stack-row">
+            <div class="stack-head front"><i class="bi bi-window"></i> Front · React</div>
+            <p>Banners de campañas, aplicación de cupones en el checkout y panel de puntos y recompensas del usuario.</p>
+          </div>
+          <div class="stack-row">
+            <div class="stack-head back"><i class="bi bi-hdd-network"></i> Back · Spring Boot</div>
+            <p>CRUD de campañas, generación y validación de cupones, motor de acumulación de puntos y segmentación.</p>
+          </div>
+          <div class="stack-row">
+            <div class="stack-head db"><i class="bi bi-database"></i> Operaciones en BD</div>
+            <p class="mb-2">Crear campaña, validar cupón, acumular y canjear puntos.</p>
+            <span class="ent">campanas</span><span class="ent">cupones</span><span class="ent">puntos_usuario</span><span class="ent">recompensas</span>
+          </div>
+          <button class="btn btn-ghost w-100 mt-3" data-bs-toggle="modal" data-bs-target="#modalMercadeo"><i class="bi bi-eye"></i> Ver interfaz</button>
+        </div>
+      </div>
+
+      <!-- GRUPO 5 -->
+      <div class="col-lg-6">
+        <div class="tag-card">
+          <span class="lote">LOTE 05</span>
+          <span class="grp-pill mb-2"><i class="bi bi-people-fill"></i> Grupo célula 5</span>
+          <h3>Comunidad, Reputación y Valoraciones</h3>
+          <p class="negocio">La confianza que sostiene un mercado de segunda mano: reseñas, calificaciones y reportes entre usuarios.</p>
+          <div class="stack-row">
+            <div class="stack-head front"><i class="bi bi-window"></i> Front · React</div>
+            <p>Perfiles públicos de vendedor, reseñas con estrellas y opción de reportar una prenda o un usuario.</p>
+          </div>
+          <div class="stack-row">
+            <div class="stack-head back"><i class="bi bi-hdd-network"></i> Back · Spring Boot</div>
+            <p>CRUD de reseñas, cálculo de la reputación promedio y gestión de reportes para moderación.</p>
+          </div>
+          <div class="stack-row">
+            <div class="stack-head db"><i class="bi bi-database"></i> Operaciones en BD</div>
+            <p class="mb-2">Crear reseña, calcular promedio de calificación, registrar y atender reportes.</p>
+            <span class="ent">resenas</span><span class="ent">calificaciones</span><span class="ent">reportes</span>
+          </div>
+          <button class="btn btn-ghost w-100 mt-3" data-bs-toggle="modal" data-bs-target="#modalComunidad"><i class="bi bi-eye"></i> Ver interfaz</button>
+        </div>
+      </div>
+
+      <!-- spare cell to balance grid on lg -->
+      <div class="col-lg-6 d-none d-lg-block">
+        <div class="tag-card h-100 d-flex flex-column justify-content-center" style="background:var(--paper-2);border-style:dashed;">
+          <div class="text-center">
+            <i class="bi bi-grid-3x3-gap fs-1" style="color:var(--moss)"></i>
+            <h3 class="h5 fw-bold mt-2">Mismo patrón, cinco veces</h3>
+            <p class="text-secondary mb-0 small px-3">
+              Cada célula sigue la misma receta: vista en React, API en Spring Boot,
+              datos en la base. Distinto dominio, misma disciplina.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CÓMO TRABAJAN ===================== -->
+<section class="section pt-0">
+  <div class="container">
+    <span class="eyebrow">Las reglas del juego</span>
+    <h2 class="section-title mt-2 mb-4">Lo que exige cada módulo</h2>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <div class="rule-card">
+          <div class="n">01</div>
+          <h3 class="h6 fw-bold mt-2">Full-stack obligatorio</h3>
+          <p class="text-secondary small mb-0">Cada integrante trabaja front en <strong>React</strong> y back en <strong>Spring Boot</strong>; nadie se queda en una sola capa.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="rule-card">
+          <div class="n">02</div>
+          <h3 class="h6 fw-bold mt-2">Operaciones reales en BD</h3>
+          <p class="text-secondary small mb-0">Todo módulo crea, lee, actualiza y elimina datos en la base relacional compartida.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="rule-card">
+          <div class="n">03</div>
+          <h3 class="h6 fw-bold mt-2">Alineado al negocio</h3>
+          <p class="text-secondary small mb-0">Cada módulo resuelve una necesidad concreta de la rotación de ropa, no una función aislada.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="rule-card">
+          <div class="n">04</div>
+          <h3 class="h6 fw-bold mt-2">Integra con Autenticación</h3>
+          <p class="text-secondary small mb-0">Todos consumen el módulo común de login y respetan el mismo contrato de API REST.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="d-flex flex-wrap align-items-center gap-2 mt-4">
+      <span class="badge-tech b-react"><i class="bi bi-window"></i> React</span>
+      <span class="badge-tech b-spring"><i class="bi bi-hdd-network"></i> Spring Boot</span>
+      <span class="badge-tech b-db"><i class="bi bi-database"></i> Base de datos relacional</span>
+      <span class="badge-tech" style="background:#fff;color:var(--ink)"><i class="bi bi-shield-lock"></i> JWT</span>
+      <span class="badge-tech" style="background:#fff;color:var(--ink)"><i class="bi bi-arrow-left-right"></i> API REST</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== KIT DE MARCA ===================== -->
+<section class="section pt-0" id="kit">
+  <div class="container">
+    <span class="eyebrow">Kit de marca · Sistema de diseño</span>
+    <h2 class="section-title mt-2 mb-2">Cómo se ve y se construye ReVuelta</h2>
+    <p class="text-secondary mb-4" style="max-width:46rem">
+      Estos son los recursos de diseño y técnicos de la plataforma, para que cualquier célula
+      mantenga la misma identidad al construir su módulo.
+    </p>
+
+    <!-- TIPOGRAFÍAS -->
+    <h3 class="h5 fw-bold mb-3"><i class="bi bi-fonts" style="color:var(--clay)"></i> Tipografías</h3>
+    <div class="row g-4 mb-5">
+      <div class="col-md-4">
+        <div class="specimen">
+          <div class="role">Display · Titulares</div>
+          <div class="face-name">Fraunces</div>
+          <div class="sample" style="font-family:var(--font-display);font-weight:800;font-size:2.4rem">Aa Gg</div>
+          <p class="text-secondary small mb-2">Serif con carácter, usada con moderación en titulares y números grandes.</p>
+          <div class="weights">400 · 600 · 800 · itálica</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="specimen">
+          <div class="role">Cuerpo · Interfaz</div>
+          <div class="face-name">Plus Jakarta Sans</div>
+          <div class="sample" style="font-family:var(--font-body);font-weight:600;font-size:2.4rem">Aa Gg</div>
+          <p class="text-secondary small mb-2">Sans moderna y legible para párrafos, botones y navegación.</p>
+          <div class="weights">400 · 500 · 600 · 700</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="specimen">
+          <div class="role">Mono · Datos y técnica</div>
+          <div class="face-name">Space Mono</div>
+          <div class="sample" style="font-family:var(--font-mono);font-weight:700;font-size:2.2rem">Aa Gg</div>
+          <p class="text-secondary small mb-2">Monoespaciada para etiquetas técnicas, entidades de BD y números de lote.</p>
+          <div class="weights">400 · 700</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PALETA -->
+    <h3 class="h5 fw-bold mb-3"><i class="bi bi-palette" style="color:var(--clay)"></i> Paleta de colores</h3>
+    <div class="row g-3 mb-5">
+      <div class="col-6 col-md-3">
+        <div class="swatch">
+          <span class="color" style="background:#15201B"></span>
+          <div class="meta"><div class="nm">Ink</div><div class="hex">#15201B</div><span class="use">Texto · secciones oscuras</span></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="swatch">
+          <span class="color" style="background:#1F5E4A"></span>
+          <div class="meta"><div class="nm">Pine</div><div class="hex">#1F5E4A</div><span class="use">Primario · front (React)</span></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="swatch">
+          <span class="color" style="background:#3E9C7A"></span>
+          <div class="meta"><div class="nm">Moss</div><div class="hex">#3E9C7A</div><span class="use">Acentos · detalles</span></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="swatch">
+          <span class="color" style="background:#F2A03D"></span>
+          <div class="meta"><div class="nm">Marigold</div><div class="hex">#F2A03D</div><span class="use">Énfasis · etiquetas de lote</span></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="swatch">
+          <span class="color" style="background:#E8643C"></span>
+          <div class="meta"><div class="nm">Clay</div><div class="hex">#E8643C</div><span class="use">CTA · back (Spring Boot)</span></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="swatch">
+          <span class="color" style="background:#F6F2E9"></span>
+          <div class="meta"><div class="nm">Paper</div><div class="hex">#F6F2E9</div><span class="use">Fondo principal</span></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="swatch">
+          <span class="color" style="background:#EFE9DC"></span>
+          <div class="meta"><div class="nm">Paper 2</div><div class="hex">#EFE9DC</div><span class="use">Fondos secundarios</span></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="swatch">
+          <span class="color" style="background:#DED6C5"></span>
+          <div class="meta"><div class="nm">Line</div><div class="hex">#DED6C5</div><span class="use">Bordes · separadores</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INFO ADICIONAL -->
+    <h3 class="h5 fw-bold mb-3"><i class="bi bi-info-circle" style="color:var(--clay)"></i> Información adicional</h3>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="info-card">
+          <div class="role mb-2" style="font-family:var(--font-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--pine);font-weight:700">Recursos de la página</div>
+          <ul>
+            <li><strong>Bootstrap</strong> 5.3.3 (CDN, layout y componentes)</li>
+            <li><strong>Bootstrap Icons</strong> 1.11.3</li>
+            <li><strong>Google Fonts:</strong> Fraunces · Plus Jakarta Sans · Space Mono</li>
+            <li>Un solo archivo <code>.html</code>, sin instalación</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="info-card">
+          <div class="role mb-2" style="font-family:var(--font-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--pine);font-weight:700">Stack del proyecto</div>
+          <ul>
+            <li><strong>Front:</strong> React (una SPA por módulo)</li>
+            <li><strong>Back:</strong> Spring Boot (API REST)</li>
+            <li><strong>Datos:</strong> base de datos relacional</li>
+            <li><strong>Seguridad:</strong> autenticación con JWT</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="info-card">
+          <div class="role mb-2" style="font-family:var(--font-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--pine);font-weight:700">Notas de uso</div>
+          <ul>
+            <li>Todos los colores viven en variables CSS (<code>:root</code>): cambia uno y se actualiza todo</li>
+            <li>Diseño responsive y accesible (foco visible, motion reducido)</li>
+            <li>El nombre y las entidades de BD son una propuesta editable</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== GITFLOW ===================== -->
+<section class="section pt-0" id="gitflow">
+  <div class="container">
+    <span class="eyebrow">Flujo de trabajo · GitFlow</span>
+    <h2 class="section-title mt-2 mb-2">Cómo ramificamos el código</h2>
+    <p class="text-secondary mb-4" style="max-width:48rem">
+      De <code style="font-family:var(--font-mono)">main</code> sale <code style="font-family:var(--font-mono)">develop</code>,
+      y cada programador abre una rama por historia de usuario (HU) directamente desde
+      <code style="font-family:var(--font-mono)">develop</code>. El <strong>prefijo del módulo</strong> en el nombre
+      indica de qué equipo es, sin necesidad de una rama larga por equipo.
+    </p>
+
+    <!-- Diagrama de ramas -->
+    <div class="gf-flow mb-5">
+      <div class="gf-node gf-main">
+        <div class="br"><i class="bi bi-git"></i> main</div>
+        <div class="desc">Producción · solo entregas estables. Nadie hace push directo.</div>
+      </div>
+      <div class="gf-conn"><span class="line"></span><span class="lbl">se saca ↓ · vuelve en cada release ↑</span><span class="line"></span></div>
+
+      <div class="gf-node gf-dev">
+        <div class="br">develop</div>
+        <div class="desc">Rama de integración. Refleja la plataforma completa de los 5 equipos.</div>
+      </div>
+      <div class="gf-conn"><span class="line"></span><span class="lbl">una rama por HU, por programador ↓ · PR de vuelta ↑</span><span class="line"></span></div>
+
+      <div class="gf-node gf-hu">
+        <div class="br">feature/&lt;módulo&gt;/HU-XX</div>
+        <div class="desc">Rama corta de una historia de usuario, sacada de <code style="font-family:var(--font-mono)">develop</code>. Se trabaja, se prueba y vuelve por Pull Request en pocos días.</div>
+        <div class="ex">feature/catalogo/HU-07-filtro-por-talla</div>
+      </div>
+    </div>
+
+    <!-- Convención de nombres -->
+    <div class="gf-naming mb-5">
+      <div class="row-name"><span class="k">Historia de usuario</span><span><code>feature/catalogo/HU-12-publicar-prenda</code> &nbsp; (sale de <code>develop</code>)</span></div>
+      <div class="row-name"><span class="k">Prefijos de módulo</span><span><code>catalogo</code> · <code>marketplace</code> · <code>logistica</code> · <code>mercadeo</code> · <code>comunidad</code></span></div>
+      <div class="row-name"><span class="k">Corrección urgente</span><span><code>hotfix/login-token-expirado</code> &nbsp; (sale de <code>main</code>)</span></div>
+      <div class="row-name"><span class="k">Preparar entrega</span><span><code>release/1.0</code> &nbsp; (sale de <code>develop</code>)</span></div>
+      <div class="row-name"><span class="k">Mensaje de commit</span><span><code>feat(catalogo): agregar filtro por talla</code> &nbsp; (Conventional Commits)</span></div>
+    </div>
+
+    <!-- Reglas de oro -->
+    <h3 class="h5 fw-bold mb-3"><i class="bi bi-check2-circle" style="color:var(--clay)"></i> Reglas de oro</h3>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <div class="gf-rule">
+          <div class="ic"><i class="bi bi-lock"></i></div>
+          <h3>Sin push directo</h3>
+          <p>A <code style="font-family:var(--font-mono);font-size:.8rem">main</code> y <code style="font-family:var(--font-mono);font-size:.8rem">develop</code> solo se entra por Pull Request con revisión de otro compañero.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="gf-rule">
+          <div class="ic"><i class="bi bi-arrow-repeat"></i></div>
+          <h3>Sincroniza seguido</h3>
+          <p>Trae <code style="font-family:var(--font-mono);font-size:.8rem">develop</code> a tu rama de HU a menudo para evitar conflictos al integrar.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="gf-rule">
+          <div class="ic"><i class="bi bi-lightning-charge"></i></div>
+          <h3>Ramas cortas por HU</h3>
+          <p>Una rama por historia de usuario, viva pocos días. Una HU terminada se integra rápido.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="gf-rule">
+          <div class="ic"><i class="bi bi-people"></i></div>
+          <h3>El módulo manda</h3>
+          <p>El nombre de la rama dice de qué equipo y módulo es; así cualquiera sabe a quién pertenece.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="container">
+    <div class="row g-4 align-items-end">
+      <div class="col-md-7">
+        <div class="brand-mark mb-2" style="color:var(--paper)">Re<span style="color:var(--marigold)">·</span>Vuelta</div>
+        <p class="small mb-0" style="max-width:34rem">
+          Plataforma de rotación de ropa de segunda. Proyecto académico full-stack desarrollado
+          por cinco grupos célula sobre React, Spring Boot y una base de datos relacional.
+        </p>
+      </div>
+      <div class="col-md-5 text-md-end">
+        <div class="d-flex flex-md-column gap-3 gap-md-1 justify-content-md-end">
+          <a href="#reto">El reto</a>
+          <a href="#modulos">Módulos</a>
+          <a href="#equipos">Equipos</a>
+          <a href="#kit">Kit de marca</a>
+          <a href="#gitflow">Flujo Git</a>
+        </div>
+      </div>
+    </div>
+    <hr style="border-color:#2c3a33;margin:2rem 0 1rem">
+    <p class="small mb-0">ReVuelta · nombre propuesto, libre de cambiar. Hecho para que nada se quede quieto en el armario.</p>
+  </div>
+</footer>
+
+<!-- ===================== MODALES · VISTAS PREVIAS ===================== -->
+
+<!-- AUTH -->
+<div class="modal fade" id="modalAuth" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Autenticación · Login</h5>
+        <span class="badge-preview ms-2">Vista previa · no funcional</span>
+        <button type="button" class="btn-close ms-auto" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <div class="app-frame">
+          <div class="app-bar"><span class="dots"><span></span><span></span><span></span></span><span class="addr">revuelta.app/login</span></div>
+          <div class="app-screen">
+            <div class="mx-auto" style="max-width:340px">
+              <div class="text-center mb-3"><span class="mk-title fs-4">Re·Vuelta</span></div>
+              <div class="d-flex gap-3 mb-3 justify-content-center">
+                <span class="mk-tab on">Iniciar sesión</span><span class="mk-tab">Crear cuenta</span>
+              </div>
+              <label class="small fw-semibold">Correo</label>
+              <div class="mk-input mb-2">tucorreo@ejemplo.com</div>
+              <label class="small fw-semibold">Contraseña</label>
+              <div class="mk-input mb-1">••••••••</div>
+              <div class="text-end mb-3"><a href="#" onclick="return false" class="small">¿Olvidaste tu contraseña?</a></div>
+              <button class="mk-btn w-100">Entrar</button>
+              <p class="text-center small text-secondary mt-3 mb-0">Acceso por rol: comprador · vendedor · admin</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CATÁLOGO -->
+<div class="modal fade" id="modalCatalogo" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Catálogo de prendas</h5>
+        <span class="badge-preview ms-2">Vista previa · no funcional</span>
+        <button type="button" class="btn-close ms-auto" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <div class="app-frame">
+          <div class="app-bar"><span class="dots"><span></span><span></span><span></span></span><span class="addr">revuelta.app/catalogo</span></div>
+          <div class="app-screen">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="mk-title fs-5">Explorar prendas</span>
+              <button class="mk-btn clay"><i class="bi bi-plus-lg"></i> Publicar prenda</button>
+            </div>
+            <div class="d-flex flex-wrap gap-2 mb-3">
+              <span class="mk-chip on">Todas</span><span class="mk-chip">Categoría</span>
+              <span class="mk-chip">Talla</span><span class="mk-chip">Estado</span><span class="mk-chip">Precio</span>
+            </div>
+            <div class="row g-3">
+              <div class="col-6 col-md-4">
+                <div class="mk-card"><div class="ph-img" style="height:110px"><i class="bi bi-image"></i></div>
+                  <div class="b"><div class="fw-semibold small">Chaqueta de jean</div><div class="d-flex justify-content-between align-items-center mt-1"><span class="fw-bold small" style="color:var(--pine)">$45.000</span><span class="mk-chip">M · Como nuevo</span></div></div></div>
+              </div>
+              <div class="col-6 col-md-4">
+                <div class="mk-card"><div class="ph-img" style="height:110px"><i class="bi bi-image"></i></div>
+                  <div class="b"><div class="fw-semibold small">Vestido floral</div><div class="d-flex justify-content-between align-items-center mt-1"><span class="fw-bold small" style="color:var(--pine)">$32.000</span><span class="mk-chip">S · Buen estado</span></div></div></div>
+              </div>
+              <div class="col-6 col-md-4">
+                <div class="mk-card"><div class="ph-img" style="height:110px"><i class="bi bi-image"></i></div>
+                  <div class="b"><div class="fw-semibold small">Tenis blancos</div><div class="d-flex justify-content-between align-items-center mt-1"><span class="fw-bold small" style="color:var(--pine)">$58.000</span><span class="mk-chip">40 · Como nuevo</span></div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MARKETPLACE -->
+<div class="modal fade" id="modalMarketplace" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Marketplace · Carrito</h5>
+        <span class="badge-preview ms-2">Vista previa · no funcional</span>
+        <button type="button" class="btn-close ms-auto" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <div class="app-frame">
+          <div class="app-bar"><span class="dots"><span></span><span></span><span></span></span><span class="addr">revuelta.app/carrito</span></div>
+          <div class="app-screen">
+            <div class="d-flex gap-3 mb-3"><span class="mk-tab on">Comprar</span><span class="mk-tab">Trueque</span></div>
+            <div class="row g-3">
+              <div class="col-md-7">
+                <div class="mk-card mb-2"><div class="b d-flex gap-2 align-items-center">
+                  <div class="ph-img" style="width:48px;height:48px"><i class="bi bi-bag"></i></div>
+                  <div class="flex-fill"><div class="fw-semibold small">Chaqueta de jean</div><div class="small text-secondary">Talla M · vendedor: Ana</div></div>
+                  <div class="fw-bold small">$45.000</div></div></div>
+                <div class="mk-card"><div class="b d-flex gap-2 align-items-center">
+                  <div class="ph-img" style="width:48px;height:48px"><i class="bi bi-bag"></i></div>
+                  <div class="flex-fill"><div class="fw-semibold small">Tenis blancos</div><div class="small text-secondary">Talla 40 · vendedor: Luis</div></div>
+                  <div class="fw-bold small">$58.000</div></div></div>
+              </div>
+              <div class="col-md-5">
+                <div class="mk-card"><div class="b">
+                  <div class="fw-semibold mb-2">Resumen</div>
+                  <div class="d-flex justify-content-between small mb-1"><span>Subtotal</span><span>$103.000</span></div>
+                  <div class="d-flex justify-content-between small mb-1"><span>Envío</span><span>$8.000</span></div>
+                  <hr class="my-2">
+                  <div class="d-flex justify-content-between fw-bold mb-3"><span>Total</span><span style="color:var(--pine)">$111.000</span></div>
+                  <button class="mk-btn w-100">Confirmar pedido</button>
+                </div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LOGÍSTICA -->
+<div class="modal fade" id="modalLogistica" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Logística · Seguimiento</h5>
+        <span class="badge-preview ms-2">Vista previa · no funcional</span>
+        <button type="button" class="btn-close ms-auto" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <div class="app-frame">
+          <div class="app-bar"><span class="dots"><span></span><span></span><span></span></span><span class="addr">revuelta.app/envio/4821</span></div>
+          <div class="app-screen">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="fw-semibold mb-2">Estado del envío <span class="small text-secondary">#4821</span></div>
+                <div class="mk-step done"><span class="dot"></span><div><div class="small fw-semibold">Prenda preparada</div><div class="small text-secondary">Hoy · 9:10 a. m.</div></div></div>
+                <div class="ln mk-step"></div><div class="mk-step done" style="margin-top:-14px"><span class="dot"></span><div><div class="small fw-semibold">Recogida en punto de acopio</div><div class="small text-secondary">Hoy · 11:40 a. m.</div></div></div>
+                <div class="ln mk-step"></div><div class="mk-step current" style="margin-top:-14px"><span class="dot"></span><div><div class="small fw-semibold">En camino</div><div class="small text-secondary">En reparto</div></div></div>
+                <div class="ln mk-step"></div><div class="mk-step" style="margin-top:-14px"><span class="dot"></span><div><div class="small fw-semibold text-secondary">Entregado</div></div></div>
+              </div>
+              <div class="col-md-6">
+                <div class="fw-semibold mb-2">Punto de entrega</div>
+                <div class="ph-img mb-2" style="height:120px"><i class="bi bi-geo-alt"></i></div>
+                <div class="mk-card"><div class="b small"><div class="fw-semibold">Punto ReVuelta · Chapinero</div><div class="text-secondary">Cra. 13 #53-20 · Abierto hasta 8 p. m.</div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MERCADEO -->
+<div class="modal fade" id="modalMercadeo" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Mercadeo · Promociones y puntos</h5>
+        <span class="badge-preview ms-2">Vista previa · no funcional</span>
+        <button type="button" class="btn-close ms-auto" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <div class="app-frame">
+          <div class="app-bar"><span class="dots"><span></span><span></span><span></span></span><span class="addr">revuelta.app/recompensas</span></div>
+          <div class="app-screen">
+            <div class="rounded-3 p-3 mb-3" style="background:var(--pine);color:#fff">
+              <div class="fw-bold">−20% en tu próxima rotación</div>
+              <div class="small" style="opacity:.85">Campaña "Renueva tu armario" · válida hasta fin de mes</div>
+            </div>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="mk-card"><div class="b">
+                  <div class="fw-semibold small mb-2">¿Tienes un cupón?</div>
+                  <div class="d-flex gap-2"><div class="mk-input flex-fill">REVUELTA20</div><button class="mk-btn clay">Aplicar</button></div>
+                </div></div>
+              </div>
+              <div class="col-md-6">
+                <div class="mk-card"><div class="b">
+                  <div class="d-flex justify-content-between"><span class="fw-semibold small">Tus puntos</span><span class="fw-bold" style="color:var(--marigold)">320 pts</span></div>
+                  <div class="rounded-pill mt-2" style="height:8px;background:var(--paper-2)"><div style="height:8px;width:64%;background:var(--marigold);border-radius:999px"></div></div>
+                  <div class="small text-secondary mt-1">80 pts para tu próxima recompensa</div>
+                </div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COMUNIDAD -->
+<div class="modal fade" id="modalComunidad" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Comunidad · Perfil y reseñas</h5>
+        <span class="badge-preview ms-2">Vista previa · no funcional</span>
+        <button type="button" class="btn-close ms-auto" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <div class="app-frame">
+          <div class="app-bar"><span class="dots"><span></span><span></span><span></span></span><span class="addr">revuelta.app/u/ana</span></div>
+          <div class="app-screen">
+            <div class="d-flex gap-3 align-items-center mb-3">
+              <div class="ph-img" style="width:64px;height:64px;border-radius:50%"><i class="bi bi-person"></i></div>
+              <div>
+                <div class="fw-bold">Ana M. <i class="bi bi-patch-check-fill" style="color:var(--moss)"></i></div>
+                <div class="small"><span class="mk-star"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i></span> 4.8 · 36 reseñas</div>
+              </div>
+              <button class="mk-btn ms-auto">Dejar reseña</button>
+            </div>
+            <div class="mk-card mb-2"><div class="b">
+              <div class="d-flex justify-content-between"><span class="fw-semibold small">Carlos R.</span><span class="mk-star small"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></span></div>
+              <div class="skel mt-2" style="width:90%"></div><div class="skel mt-1" style="width:70%"></div>
+            </div></div>
+            <div class="mk-card"><div class="b">
+              <div class="d-flex justify-content-between"><span class="fw-semibold small">Laura P.</span><span class="mk-star small"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i></span></div>
+              <div class="skel mt-2" style="width:80%"></div><div class="skel mt-1" style="width:55%"></div>
+            </div></div>
+            <div class="text-end mt-2"><a href="#" onclick="return false" class="small text-secondary"><i class="bi bi-flag"></i> Reportar</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
